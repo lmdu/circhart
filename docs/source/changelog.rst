@@ -1,6 +1,12 @@
 Changelogs
 ==========
 
+Version 0.9.0 (2026-12-02)
+--------------------------
+
+- Added support for stack data extraction
+- Fixed stack data writting error
+
 Version 0.8.0 (2026-11-23)
 --------------------------
 
