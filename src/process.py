@@ -1224,6 +1224,7 @@ class CirchartDataExtractProcess(CirchartBaseProcess):
 	def do(self):
 		if self.params.tabfile.endswith('.gz'):
 			fp = gzip.open(self.params.tabfile, 'rt', newline='')
+
 		else:
 			fp = open(self.params.tabfile, newline='')
 
