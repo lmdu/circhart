@@ -254,7 +254,7 @@ class CirchartBaseTableModel(QAbstractTableModel):
 		self.beginResetModel()
 		self.read_count = 0
 		self.selected = []
-		self.total_count = SqlBase.get_one(self.count_sql)
+		self.total_count = SqlBase.get_one(self.count_sql) or 0
 		self.displays = SqlBase.get_column(self.read_sql)
 		self.read_count = len(self.displays)
 		self.cache_data = {}

@@ -458,6 +458,9 @@ class CirchartDataTableWidget(QTableView):
 		if index is not None:
 			table = "{}_{}".format(table, index)
 
+		if not SqlBase.has_table(table):
+			return
+
 		self._model.change_table(table)
 		self._model.update_model()
 		self.setModel(self._model)
