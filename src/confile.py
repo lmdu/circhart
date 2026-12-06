@@ -202,6 +202,20 @@ class CirchartCircosConfile(Confile):
 								elif v == 'stacked':
 									self.option(k, 'histogram')
 
+								elif v == 'bubble':
+									self.option(k, 'text')
+									self.option('label_font', 'glyph')
+									self.option('label_snuggle', 'yes')
+
+									rule_params = {'rule0': {
+										'condition': [1, 'flow=continue'],
+										'style': [
+											['bubble_shape', main_params['bubble_shape']],
+											['bubble_size', main_params['bubble_size']],
+											['bubble_scale', main_params['bubble_scale']],
+										]
+									}} | rule_params
+
 								else:
 									self.option(k, v)
 
@@ -278,6 +292,9 @@ class CirchartCircosConfile(Confile):
 								else:
 									self.option(k, v)
 
+							case 'bubble_shape' | 'bubble_size' | 'bubble_scale':
+								pass
+
 							case _:
 								self.option(k, v)
 
@@ -293,13 +310,6 @@ class CirchartCircosConfile(Confile):
 											self.option('condition', c)
 
 									ss = v['main'].get('style', [])
-									is_glyph = False
-									
-									if 'glyph_symbol' in {s[0] for s in ss}:
-										is_glyph = True
-										glyph_symbol = None
-										glyph_size = None
-										glyph_scale = None
 
 									for a, s in ss:
 										#if a == 'color':
@@ -311,66 +321,54 @@ class CirchartCircosConfile(Confile):
 										elif a == 'rpadding':
 											self.option(a, s, 'p')
 
-										elif a == 'glyph_symbol':
-											glyph_symbol = s
+										elif a == 'glyph_symbol' | 'bubble_shape': 
+											self.option('value', s)
 
-										elif a == 'label_size' and not is_glyph:
+										elif a == 'label_size':
 											self.option(a, s)
 
-										elif a == 'symbol_size':
-											glyph_size = s
+										elif a == 'bubble_size':
+											dmin, dmax = s
 
-										elif a == 'size_scale':
-											glyph_scale = s
+										elif a == 'bubble_scale':
+											if s.startswith('-'):
+												sign = '-'
+												logv = s.strip('-log')
 
-										else:
-											self.option(a, s)
+												vmap = 'eval(remap_int({}log(replace(var(label_size), "p", ""))/log({}), \
+												{}log(conf(.,dmax))/log({}), {}log(conf(.,dmin))/log({}), {}, {}))'.format(
+													sign,
+													logv,
+													sign,
+													logv,
+													sign,
+													logv,
+													dmin,
+													dmax
+												)
 
-									if is_glyph:
-										self.option('value', glyph_symbol)
+											elif s.startswith('log'):
+												logv = s.strip('log')
+												vmap = 'eval(remap_int(log(replace(var(label_size), "p", ""))/log({}), \
+												log(conf(.,dmin))/log({}), log(conf(.,dmax))/log({}), {}, {}))'.format(
+													logv,
+													logv,
+													logv,
+													dmin,
+													dmax
+												)
 
-										if glyph_size is not None:
-											dmin, dmax = glyph_size
-
-										else:
-											dmin, dmax = 20, 100
-
-										if 'dmin' in main_params:
-											if glyph_scale is not None:
-												if glyph_scale.startswith('-'):
-													sign = '-'
-													logv = glyph_scale.strip('-log')
-
-													vmap = 'eval(remap_int({}log(replace(var(label_size), "p", ""))/log({}), {}log(conf(.,dmax))/log({}), {}log(conf(.,dmin))/log({}), {}, {}))'.format(
-														sign,
-														logv,
-														sign,
-														logv,
-														sign,
-														logv,
-														dmin,
-														dmax
-													)
-
-												else:
-													logv = glyph_scale.strip('log')
-													vmap = 'eval(remap_int(log(replace(var(label_size), "p", ""))/log({}), log(conf(.,dmin))/log({}), log(conf(.,dmax))/log({}), {}, {}))'.format(
-														logv,
-														logv,
-														logv,
-														dmin,
-														dmax
-													)
-
-												
 											else:
-												vmap = 'eval(remap_int(replace(var(label_size), "p", ""), conf(.,dmin), conf(.,dmax), {}, {}))'.format(
+												vmap = 'eval(remap_int(replace(var(label_size), "p", ""), conf(.,dmin), \
+												conf(.,dmax), {}, {}))'.format(
 													dmin,
 													dmax
 												)
 
 											self.option('label_size', vmap)
 
+										else:
+											self.option(a, s)
 
 					if axes_params:
 						with Tag('axes'):

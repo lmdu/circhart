@@ -1141,6 +1141,13 @@ class CirchartDataExtractProcess(CirchartBaseProcess):
 		for i in range(len(rows)):
 			rows[i][1] = int(rows[i][1])
 			rows[i][2] = int(rows[i][2])
+			rows[i][3] = float(rows[i][3])
+			rows[i].append('')
+
+	def format_loci_data(self, rows):
+		for i in range(len(rows)):
+			rows[i][1] = int(rows[i][1])
+			rows[i][2] = int(rows[i][2])
 			rows[i].append('')
 
 	def format_text_data(self, rows):
@@ -1170,8 +1177,11 @@ class CirchartDataExtractProcess(CirchartBaseProcess):
 		return rows
 
 	def get_format_func(self):
-		if self.params.outtype in ['plotdata', 'locidata']:
+		if self.params.outtype == 'plotdata':
 			return self.format_plot_data
+
+		elif self.params.outtype == 'locidata':
+			return self.format_loci_data
 
 		elif self.params.outtype == 'textdata':
 			return self.format_text_data

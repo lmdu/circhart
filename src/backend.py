@@ -235,6 +235,7 @@ class SqlQuery:
 		self._updates = []
 		self._inserts = []
 		self._creates = []
+		self._pragmas = []
 		self._and_wheres = []
 		self._or_wheres = []
 		self._order_bys = []
@@ -268,6 +269,11 @@ class SqlQuery:
 	def update(self, *args):
 		self._updates.extend(args)
 		self._action = 'UPDATE'
+		return self
+
+	def pragma(self, *args):
+		self._pragmas.extend(args)
+		self._action = 'PRAGMA'
 		return self
 
 	def delete(self):
@@ -339,6 +345,9 @@ class SqlQuery:
 
 			case 'DROP':
 				self.__add("TABLE IF EXISTS {}".format(self._table))
+
+			case 'PRAGMA':
+				self.__add(self.pragmas[0])
 
 
 		if self._and_wheres or self._or_wheres:
@@ -484,9 +493,8 @@ class DataBackend:
 		return True if res else False
 
 	def get_fields(self, table):
-		sql = SqlQuery(table).select().first()
-		res = self.query(sql)
-		return [col[0] for col in res.description]
+		sql = SqlQuery('pragma_table_info(?)').select('name')
+		return self.get_column(sql, table)
 
 	@property
 	def autocommit(self):

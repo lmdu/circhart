@@ -830,6 +830,106 @@ tracks:
         - -log10
       hide: true
 
+  bubble:
+    -
+      name: data
+      type: choices
+      source: plotdata
+    -
+      name: r0
+      type: radial
+      tooltip: the inner radius of the plot track
+    -
+      name: r1
+      type: radial
+      tooltip: the outer radius of the plot track
+    -
+      name: color
+      type: color
+      default: 0,0,0
+    -
+      name: padding
+      type: int
+      range:
+        - -100
+        - 100
+      default: 0
+    -
+      name: rpadding
+      type: int
+      range:
+        - -100
+        - 100
+      default: 0
+    -
+      name: bubble_shape
+      type: choice
+      default: O
+      source:
+        - A
+        - a
+        - B
+        - b
+        - C
+        - c
+        - D
+        - d
+        - E
+        - e
+        - F
+        - f
+        - G
+        - g
+        - H
+        - h
+        - I
+        - i
+        - J
+        - j
+        - K
+        - k
+        - L
+        - l
+        - M
+        - m
+        - N
+        - n
+        - O
+        - o
+        - P
+        - p
+        - Q
+        - q
+        - R
+        - r
+        - S
+        - s
+        - U
+        - u
+        - W
+        - w
+        - X
+        - x
+        - Y
+        - y
+        - Z
+        - z
+    -
+      name: bubble_size
+      type: range
+      default:
+        - 20
+        - 100
+    -
+      name: bubble_scale
+      type: choice
+      source:
+        - none
+        - log2
+        - log10
+        - -log2
+        - -log10
+
   connector:
     -
       name: data
@@ -1193,6 +1293,26 @@ rules:
         - glyph_symbol
         - symbol_size
         - size_scale
+
+  bubble:
+    -
+      name: condition
+      type: condition
+      label: false
+      tests:
+        -
+          name: chr
+          type: text
+        -
+          name: 'on'
+          type: chrom
+
+    -
+      name: style
+      type: style
+      label: false
+      attrs:
+        - color
 
   highlight:
     -

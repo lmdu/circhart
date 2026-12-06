@@ -804,7 +804,7 @@ class CirchartColumnFilterModel(CirchartDataFilterModel):
 				if f[3] == '=':
 					f[3] = '=='
 
-				fs.append("{} fcols[{}] {} {}".format(flogic, findex, f[3], f[4]))
+				fs.append("{} float(fcols[{}]) {} {}".format(flogic, findex, f[3], f[4]))
 
 		fs = ' '.join(fs)
 
