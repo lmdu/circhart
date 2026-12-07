@@ -203,18 +203,23 @@ class CirchartCircosConfile(Confile):
 									self.option(k, 'histogram')
 
 								elif v == 'bubble':
-									self.option(k, 'text')
-									self.option('label_font', 'glyph')
-									self.option('label_snuggle', 'yes')
+									self.option(k, 'scatter')
+									#self.option('glyph', 'circle')
+									#self.option('label_font', 'glyph')
+									#self.option('label_snuggle', 'yes')
 
-									rule_params = {'rule0': {
-										'condition': [1, 'flow=continue'],
-										'style': [
-											['bubble_shape', main_params['bubble_shape']],
-											['bubble_size', main_params['bubble_size']],
-											['bubble_scale', main_params['bubble_scale']],
-										]
-									}} | rule_params
+									rule_params = {
+										'rulex': {
+											'main': {
+												'condition': ['1', 'flow=continue'],
+												'style': [
+													#['glyph', main_params['glyph']],
+													['bubble_size', main_params['bubble_size']],
+													['bubble_scale', main_params['bubble_scale']],
+												]
+											}
+										}
+									} | rule_params
 
 								else:
 									self.option(k, v)
@@ -259,6 +264,10 @@ class CirchartCircosConfile(Confile):
 								else:
 									#tile track like heatmap, color must use color names.
 									if main_params['type'] == 'tile':
+										self.option(k, self.get_color(v))
+
+									#scatter track circle must use color name
+									elif main_params['type'] in ['scatter', 'bubble'] and main_params['glyph'] == 'circle':
 										self.option(k, self.get_color(v))
 
 									else:
@@ -321,7 +330,7 @@ class CirchartCircosConfile(Confile):
 										elif a == 'rpadding':
 											self.option(a, s, 'p')
 
-										elif a == 'glyph_symbol' | 'bubble_shape': 
+										elif a in ['glyph_symbol']:
 											self.option('value', s)
 
 										elif a == 'label_size':
@@ -331,41 +340,34 @@ class CirchartCircosConfile(Confile):
 											dmin, dmax = s
 
 										elif a == 'bubble_scale':
-											if s.startswith('-'):
-												sign = '-'
+											if 'ln' in s:
+												if s.startswith('-'):
+													vmap = 'eval(remap_int(-log(var(value)), -log(conf(.,dmax)), \
+													-log(conf(.,dmin)), {}, {}))'
+
+												else:
+													vmap = 'eval(remap_int(log(var(value)), log(conf(.,dmin)), \
+													log(conf(.,dmax)), {}, {}))'
+
+												vmap = vmap.format(dmin, dmax)
+
+											elif 'log' in s:
+												if s.startswith('-'):
+													vmap = 'eval(remap_int(-log(var(value))/log({v}), -log(conf(.,dmax))/log({v}), \
+													-log(conf(.,dmin))/log({v}), {i}, {a}))'
+
+												else:
+													vmap = 'eval(remap_int(log(var(value))/log({v}), log(conf(.,dmin))/log({v}), \
+													log(conf(.,dmax))/log({v}), {i}, {a}))'
+
 												logv = s.strip('-log')
-
-												vmap = 'eval(remap_int({}log(replace(var(label_size), "p", ""))/log({}), \
-												{}log(conf(.,dmax))/log({}), {}log(conf(.,dmin))/log({}), {}, {}))'.format(
-													sign,
-													logv,
-													sign,
-													logv,
-													sign,
-													logv,
-													dmin,
-													dmax
-												)
-
-											elif s.startswith('log'):
-												logv = s.strip('log')
-												vmap = 'eval(remap_int(log(replace(var(label_size), "p", ""))/log({}), \
-												log(conf(.,dmin))/log({}), log(conf(.,dmax))/log({}), {}, {}))'.format(
-													logv,
-													logv,
-													logv,
-													dmin,
-													dmax
-												)
+												vmap = vmap.format(v=logv, i=dmin, a=dmax)
 
 											else:
-												vmap = 'eval(remap_int(replace(var(label_size), "p", ""), conf(.,dmin), \
-												conf(.,dmax), {}, {}))'.format(
-													dmin,
-													dmax
-												)
+												vmap = 'eval(remap_int(var(value), conf(.,dmin), conf(.,dmax), {}, {}))'
+												vmap = vmap.format(dmin, dmax)
 
-											self.option('label_size', vmap)
+											self.option('glyph_size', vmap)
 
 										else:
 											self.option(a, s)

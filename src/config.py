@@ -34,7 +34,7 @@ APP_NAME = "Circhart"
 APP_BUILD = "20261125"
 APP_VERSION = "0.9.0"
 
-APP_DEBUG = False
+APP_DEBUG = True
 
 APP_ISSUE_URL = "https://github.com/lmdu/circhart/issues"
 APP_DOCUMENT_URL = "https://circhart.readthedocs.io"

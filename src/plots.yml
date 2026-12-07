@@ -365,6 +365,70 @@ tracks:
       parent: value_limit
       tooltip: maximum value
 
+  bubble:
+    -
+      name: data
+      type: choices
+      source: plotdata
+    -
+      name: r0
+      type: radial
+      tooltip: the inner radius of the plot track
+    -
+      name: r1
+      type: radial
+      tooltip: the outer radius of the plot track
+    -
+      name: color
+      type: color
+      default: 150,150,150
+      tooltip: if used, the glyph will be solid and of this color
+    -
+      name: stroke_color
+      type: color
+      default: 0,0,0
+      tooltip: if used, the glyph will have an outline of this color
+    -
+      name: stroke_thickness
+      type: int
+      range:
+        - 0
+        - 100
+      default: 0
+      tooltip: if used, the glyph's outline will have this thickness, in pixels
+    -
+      name: glyph
+      label: bubble_shape
+      type: choice
+      default: circle
+      source:
+        - circle
+        - rectangle
+        - triangle
+        - square
+        - cross
+        - ngon5
+        - ngon6
+        - ngon7
+        - ngon8
+    -
+      name: bubble_size
+      type: range
+      default:
+        - 10
+        - 100
+    -
+      name: bubble_scale
+      type: choice
+      source:
+        - none
+        - ln
+        - log2
+        - log10
+        - -ln
+        - -log2
+        - -log10
+
   line:
     -
       name: data
@@ -830,106 +894,6 @@ tracks:
         - -log10
       hide: true
 
-  bubble:
-    -
-      name: data
-      type: choices
-      source: plotdata
-    -
-      name: r0
-      type: radial
-      tooltip: the inner radius of the plot track
-    -
-      name: r1
-      type: radial
-      tooltip: the outer radius of the plot track
-    -
-      name: color
-      type: color
-      default: 0,0,0
-    -
-      name: padding
-      type: int
-      range:
-        - -100
-        - 100
-      default: 0
-    -
-      name: rpadding
-      type: int
-      range:
-        - -100
-        - 100
-      default: 0
-    -
-      name: bubble_shape
-      type: choice
-      default: O
-      source:
-        - A
-        - a
-        - B
-        - b
-        - C
-        - c
-        - D
-        - d
-        - E
-        - e
-        - F
-        - f
-        - G
-        - g
-        - H
-        - h
-        - I
-        - i
-        - J
-        - j
-        - K
-        - k
-        - L
-        - l
-        - M
-        - m
-        - N
-        - n
-        - O
-        - o
-        - P
-        - p
-        - Q
-        - q
-        - R
-        - r
-        - S
-        - s
-        - U
-        - u
-        - W
-        - w
-        - X
-        - x
-        - Y
-        - y
-        - Z
-        - z
-    -
-      name: bubble_size
-      type: range
-      default:
-        - 20
-        - 100
-    -
-      name: bubble_scale
-      type: choice
-      source:
-        - none
-        - log2
-        - log10
-        - -log2
-        - -log10
-
   connector:
     -
       name: data
@@ -1306,13 +1270,17 @@ rules:
         -
           name: 'on'
           type: chrom
-
     -
       name: style
       type: style
       label: false
       attrs:
         - color
+        - stroke_color
+        - stroke_thickness
+        - glyph
+        - bubble_size
+        - bubble_scale
 
   highlight:
     -

@@ -2066,6 +2066,9 @@ class CirchartParameterPanel(QWidget):
 				case 'chroms':
 					w = CirchartChromsParameter(p.name, self)
 
+				case 'range':
+					w = CirchartRangeParameter(p.name, self)
+
 			param_label = None
 			param_group = False
 			param_parent = None

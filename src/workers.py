@@ -428,10 +428,14 @@ class CirchartCircosPlotWorker(CirchartBaseWorker):
 
 					if tag == 'stackdata':
 						save_circos_data(workdir, outfile, map(lambda x: [*x[0:3], ','.join(map(str,x[3:]))], data))
+
+					elif ptype == 'bubble':
+						save_circos_data(workdir, outfile, map(lambda x: [*x[0:3], 1, 'bsize={}'.format(x[3])], data))
+
 					else:
 						save_circos_data(workdir, outfile, data)
 
-				if tag == 'textdata' and 'label_font' in self.params[k]['main'] and self.params[k]['main']['label_font'] == 'glyph':
+				if ptype == 'bubble':
 					dmin = None
 					dmax = None
 					
@@ -439,20 +443,15 @@ class CirchartCircosPlotWorker(CirchartBaseWorker):
 						data = SqlControl.get_data_content(tag, kid)
 
 						for row in data:
-							if row[4] and 'label_size' in row[4]:
-								for av in row[4].strip().split():
-									if 'label_size' in av:
-										v = float(av.split('=')[1].strip().strip('p').strip())
+							if dmin is None:
+								dmin = dmax = row[3]
 
-										if dmin is None:
-											dmin = dmax = v
+							else:
+								if row[3] < dmin:
+									dmin = row[3]
 
-										else:
-											if v < dmin:
-												dmin = v
-
-											elif v > dmax:
-												dmax = v
+								elif row[3] > dmax:
+									dmax = row[3]
 
 					if dmin is not None:
 						self.params[k]['main']['dmin'] = dmin
