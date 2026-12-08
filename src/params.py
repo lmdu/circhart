@@ -1020,7 +1020,7 @@ class CirchartRuleChromWidget(CirchartRuleWidget):
 			val = self.chr1_widget.currentText()
 
 			if self._equal:
-				return "eq {}".format(val)
+				return 'eq "{}"'.format(val)
 			else:
 				return val
 		else:
@@ -1032,7 +1032,7 @@ class CirchartRuleChromWidget(CirchartRuleWidget):
 	def set_value(self, value):
 		if self._count == 1:
 			if self._equal:
-				value = value.split()[1]
+				value = value.split()[1].strip('"')
 
 			self.chr1_widget.setCurrentText(value)
 
