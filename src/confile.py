@@ -204,16 +204,19 @@ class CirchartCircosConfile(Confile):
 
 								elif v == 'bubble':
 									self.option(k, 'scatter')
+
+									#fix illegal division by zero error
+									self.option('min', 0)
+									self.option('max', 1)
 									#self.option('glyph', 'circle')
 									#self.option('label_font', 'glyph')
 									#self.option('label_snuggle', 'yes')
 
 									rule_params = {
-										'rulex': {
+										'rule0': {
 											'main': {
 												'condition': ['1', 'flow=continue'],
 												'style': [
-													#['glyph', main_params['glyph']],
 													['bubble_size', main_params['bubble_size']],
 													['bubble_scale', main_params['bubble_scale']],
 												]
@@ -267,7 +270,10 @@ class CirchartCircosConfile(Confile):
 										self.option(k, self.get_color(v))
 
 									#scatter track circle must use color name
-									elif main_params['type'] in ['scatter', 'bubble'] and main_params['glyph'] == 'circle':
+									elif main_params['type'] == 'scatter' and main_params['glyph'] == 'circle':
+										self.option(k, self.get_color(v))
+
+									elif main_params['type'] == 'bubble' and main_params['bubble_shape'] == 'circle':
 										self.option(k, self.get_color(v))
 
 									else:
@@ -301,7 +307,10 @@ class CirchartCircosConfile(Confile):
 								else:
 									self.option(k, v)
 
-							case 'bubble_shape' | 'bubble_size' | 'bubble_scale':
+							case 'bubble_shape':
+								self.option('glyph', v)
+
+							case 'bubble_size' | 'bubble_scale':
 								pass
 
 							case _:
@@ -320,6 +329,10 @@ class CirchartCircosConfile(Confile):
 
 									ss = v['main'].get('style', [])
 
+									dmin = None
+									dmax = None
+									logf = None
+
 									for a, s in ss:
 										#if a == 'color':
 										#	self.option(a, self.get_color(s))
@@ -336,41 +349,49 @@ class CirchartCircosConfile(Confile):
 										elif a == 'label_size':
 											self.option(a, s)
 
+										elif a == 'bubble_shape':
+											self.option('glyph', s)
+
 										elif a == 'bubble_size':
 											dmin, dmax = s
 
 										elif a == 'bubble_scale':
-											if 'ln' in s:
-												if s.startswith('-'):
-													vmap = 'eval(remap_int(-log(var(value)), -log(conf(.,dmax)), \
-													-log(conf(.,dmin)), {}, {}))'
-
-												else:
-													vmap = 'eval(remap_int(log(var(value)), log(conf(.,dmin)), \
-													log(conf(.,dmax)), {}, {}))'
-
-												vmap = vmap.format(dmin, dmax)
-
-											elif 'log' in s:
-												if s.startswith('-'):
-													vmap = 'eval(remap_int(-log(var(value))/log({v}), -log(conf(.,dmax))/log({v}), \
-													-log(conf(.,dmin))/log({v}), {i}, {a}))'
-
-												else:
-													vmap = 'eval(remap_int(log(var(value))/log({v}), log(conf(.,dmin))/log({v}), \
-													log(conf(.,dmax))/log({v}), {i}, {a}))'
-
-												logv = s.strip('-log')
-												vmap = vmap.format(v=logv, i=dmin, a=dmax)
-
-											else:
-												vmap = 'eval(remap_int(var(value), conf(.,dmin), conf(.,dmax), {}, {}))'
-												vmap = vmap.format(dmin, dmax)
-
-											self.option('glyph_size', vmap)
+											logf = s
 
 										else:
 											self.option(a, s)
+
+									if dmin or logf:
+										if dmin is None:
+											dmin, dmax = main_params['bubble_size']
+
+										if logf is None:
+											logf = main_params['bubble_scale']
+
+										if 'ln' in logf:
+											if logf.startswith('-'):
+												vmap = "eval(remap_int(-log(var(bsize)), -log(conf(.,dmax)), -log(conf(.,dmin)), {}, {}))"
+
+											else:
+												vmap = "eval(remap_int(log(var(bsize)), log(conf(.,dmin)), log(conf(.,dmax)), {}, {}))"
+
+											vmap = vmap.format(dmin, dmax)
+
+										elif 'log' in logf:
+											if logf.startswith('-'):
+												vmap = "eval(remap_int(-log(var(bsize))/log({v}), -log(conf(.,dmax))/log({v}), -log(conf(.,dmin))/log({v}), {i}, {a}))"
+
+											else:
+												vmap = "eval(remap_int(log(var(bsize))/log({v}), log(conf(.,dmin))/log({v}), log(conf(.,dmax))/log({v}), {i}, {a}))"
+
+											logv = logf.strip('-log')
+											vmap = vmap.format(v=logv, i=dmin, a=dmax)
+
+										else:
+											vmap = "eval(remap_int(var(bsize), conf(.,dmin), conf(.,dmax), {}, {}))"
+											vmap = vmap.format(dmin, dmax)
+
+										self.option('glyph_size', vmap)
 
 					if axes_params:
 						with Tag('axes'):

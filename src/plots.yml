@@ -397,8 +397,7 @@ tracks:
       default: 0
       tooltip: if used, the glyph's outline will have this thickness, in pixels
     -
-      name: glyph
-      label: bubble_shape
+      name: bubble_shape
       type: choice
       default: circle
       source:
@@ -1278,7 +1277,7 @@ rules:
         - color
         - stroke_color
         - stroke_thickness
-        - glyph
+        - bubble_shape
         - bubble_size
         - bubble_scale
 
