@@ -569,7 +569,7 @@ class CirchartGraphicsViewWidget(QGraphicsView):
 		self.setViewportUpdateMode(QGraphicsView.SmartViewportUpdate)
 		self.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
 		self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-		self.setRenderHints(QPainter.Antialiasing | QPainter.SmoothPixmapTransform)
+		self.setRenderHints(QPainter.Antialiasing | QPainter.TextAntialiasing | QPainter.SmoothPixmapTransform)
 
 		self.plot_id = 0
 		self.create_svg_item()
@@ -627,8 +627,8 @@ class CirchartGraphicsViewWidget(QGraphicsView):
 		self.svg_item = QGraphicsSvgItem()
 		self.svg_item.setSharedRenderer(self.svg_render)
 		self.svg_item.setFlag(QGraphicsItem.ItemIsMovable)
-		self.svg_item.setCacheMode(QGraphicsItem.DeviceCoordinateCache)
-		self.svg_item.setMaximumCacheSize(QSize(3000, 3000))
+		#self.svg_item.setCacheMode(QGraphicsItem.DeviceCoordinateCache)
+		#self.svg_item.setMaximumCacheSize(QSize(3000, 3000))
 		self.scene().addItem(self.svg_item)
 		self.fitInView(self.svg_item, Qt.KeepAspectRatio)
 
