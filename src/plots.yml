@@ -876,22 +876,6 @@ tracks:
         - Z
         - z
       hide: true
-    -
-      name: symbol_size
-      type: range
-      default:
-        - 20
-        - 100
-      hide: true
-    -
-      name: size_scale
-      type: choice
-      source:
-        - log2
-        - log10
-        - -log2
-        - -log10
-      hide: true
 
   connector:
     -
@@ -1254,8 +1238,6 @@ rules:
         - label_size
         - rpadding
         - glyph_symbol
-        - symbol_size
-        - size_scale
 
   bubble:
     -

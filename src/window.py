@@ -85,10 +85,16 @@ class CirchartMainWindow(QMainWindow):
 		#self.render_to_svg()
 
 		if SqlBase.changed:
-			ret = QMessageBox.question(self, "Confirmation", "Would you like to save the project before closing?")
+			ret = QMessageBox.question(self, "Confirm Exit", "Would you like to save the project before closing?",
+				QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No | QMessageBox.StandardButton.Cancel
+			)
 
 			if ret == QMessageBox.Yes:
 				self.do_save_project()
+
+			elif ret == QMessageBox.Cancel:
+				event.ignore()
+				return
 
 		self.write_settings()
 		event.accept()
@@ -581,7 +587,7 @@ class CirchartMainWindow(QMainWindow):
 	def do_open_project(self, pfile=None):
 		if not pfile:
 			if self.project_file:
-				ret = QMessageBox.question(self, "Confirmation",
+				ret = QMessageBox.question(self, "Confirm Open",
 					"A project file is already opened. Would you like to open a new project file?"
 				)
 
@@ -589,7 +595,7 @@ class CirchartMainWindow(QMainWindow):
 					return
 
 			if SqlBase.has_data():
-				ret = QMessageBox.question(self, "Confirmation",
+				ret = QMessageBox.question(self, "Confirm Save",
 					"Would you like to save previous results before opening new project file?"
 				)
 
@@ -611,6 +617,8 @@ class CirchartMainWindow(QMainWindow):
 		pass
 
 	def do_save_project(self):
+		SqlBase.save()
+
 		if self.project_file is None:
 			sfile, _ = QFileDialog.getSaveFileName(self, filter="Circhart Project File (*.circ)")
 
@@ -622,9 +630,6 @@ class CirchartMainWindow(QMainWindow):
 			worker = CirchartProjectSaveWorker({'sfile': sfile})
 			worker.signals.success.connect(lambda: SqlBase.reconnect(sfile))
 			self.submit_new_worker(worker)
-
-		else:
-			SqlBase.save()
 
 	def do_saveas_project(self):
 		sfile, _ = QFileDialog.getSaveFileName(self, filter="Circhart Project File (*.circ)")
