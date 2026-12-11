@@ -26,6 +26,8 @@ if __name__ == "__main__":
 	QCoreApplication.setApplicationVersion(APP_VERSION)
 	QSettings.setDefaultFormat(QSettings.IniFormat)
 
+	QLoggingCategory.setFilterRules("qt.svg.warning=false")
+
 	app = CirchartApplication(sys.argv)
 	win = CirchartMainWindow()
 	app.osx_open_with.connect(win.do_open_project)

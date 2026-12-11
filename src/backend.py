@@ -390,6 +390,7 @@ class DataBackend:
 
 	def _optimize(self):
 		self.query("PRAGMA synchronous=OFF")
+		self.query("PRAGMA journal_mode=MEMORY")
 		self.query("BEGIN")
 
 	def connect(self, file=':memory:'):

@@ -677,6 +677,10 @@ class CirchartDensityPrepareProcess(CirchartBaseProcess):
 				loci.append('')
 				rows.append(loci)
 
+			#fix last window value
+			lsize = rows[-1][2] - rows[-1][1]
+			rows[-1][3] = int(rows[-1][3] * wsize / lsize)
+
 			self.send('result', rows)
 
 class CirchartLinkPrepareProcess(CirchartBaseProcess):

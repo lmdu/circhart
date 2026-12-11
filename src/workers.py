@@ -666,7 +666,7 @@ class CirchartSnailPlotWorker(CirchartProcessWorker):
 	def save_result(self, res):
 		svg_file = os.path.join(self.tempdir.path(), 'snail.svg')
 		font_str1 = "Roboto, Open sans, DejaVu Sans, Arial, sans-serif"
-		font_str2 = "Arial, Helvetica Neue, Helvetica, sans-serif"
+		font_str2 = "Arial"
 
 		if os.path.isfile(svg_file):
 			with open(svg_file) as fh:
