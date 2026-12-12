@@ -1042,6 +1042,9 @@ class CirchartStackPrepareProcess(CirchartBaseProcess):
 		if total > 0:
 			vals = [round(c/total*100, 5) for c in counts]
 
+		else:
+			vals = counts
+
 		return vals
 
 	def count_value(self, counts):
@@ -1094,11 +1097,12 @@ class CirchartStackPrepareProcess(CirchartBaseProcess):
 		ccol = self.params.catcol - 1
 
 		with fp:
-			for line in fp:
+			while True:
+				real_start = fp.tell()
+				line = fp.readline()
+
 				if not line.startswith(self.params.ignores):
 					break
-
-				real_start = fp.tell()
 
 			dialect = csv.Sniffer().sniff(fp.read(2048))
 			fp.seek(real_start)
@@ -1247,11 +1251,12 @@ class CirchartDataExtractProcess(CirchartBaseProcess):
 		self.format_func = self.get_format_func()
 
 		with fp:
-			for line in fp:
+			while True:
+				real_start = fp.tell()
+				line = fp.readline()
+
 				if not line.startswith(self.params.ignores):
 					break
-
-				real_start = fp.tell()
 
 			dialect = csv.Sniffer().sniff(fp.read(2048))
 			fp.seek(real_start)

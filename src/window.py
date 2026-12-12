@@ -55,6 +55,7 @@ class CirchartMainWindow(QMainWindow):
 
 		self.plot_view = CirchartGraphicsViewWidget(self)
 		self.data_table = CirchartDataTableWidget(self)
+		self.data_table.warning.connect(self.show_warning_message)
 		self.data_tree = CirchartDataTreeWidget(self)
 		self.data_tree.data_removed.connect(self.data_table.clear_table)
 		self.data_tree.show_data.connect(self.data_table.change_table)

@@ -430,6 +430,8 @@ class CirchartPlotTreeWidget(CirchartIOTreeWidget):
 		self.plot_removed.emit(plot_id)
 
 class CirchartDataTableWidget(QTableView):
+	warning = Signal(str)
+
 	def __init__(self, parent=None):
 		super().__init__(parent)
 		self.verticalHeader().hide()
@@ -459,6 +461,7 @@ class CirchartDataTableWidget(QTableView):
 			table = "{}_{}".format(table, index)
 
 		if not SqlBase.has_table(table):
+			self.warning.emit("No data available")
 			return
 
 		self._model.change_table(table)
