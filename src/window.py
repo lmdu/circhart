@@ -52,6 +52,7 @@ class CirchartMainWindow(QMainWindow):
 
 		self.set_window_title()
 		self.setWindowIcon(QIcon(':/icons/logo.svg'))
+		self.setAcceptDrops(True)
 
 		self.plot_view = CirchartGraphicsViewWidget(self)
 		self.data_table = CirchartDataTableWidget(self)
@@ -81,6 +82,24 @@ class CirchartMainWindow(QMainWindow):
 		self.read_settings()
 		self.read_colors()
 		self.show()
+
+	def dragEnterEvent(self, event):
+		if event.mimeData().hasUrls():
+			event.acceptProposedAction()
+
+		else:
+			event.ignore()
+
+	def dropEvent(self, event):
+		urls = event.mimeData().urls()
+
+		if urls:
+			pfile = urls[0].toLocalFile()
+
+			if pfile.endswith('.circ'):
+				self.do_open_project(pfile)
+
+			event.acceptProposedAction()
 
 	def closeEvent(self, event):
 		#self.render_to_svg()
@@ -632,6 +651,8 @@ class CirchartMainWindow(QMainWindow):
 			worker.signals.success.connect(lambda: SqlBase.reconnect(sfile))
 			self.submit_new_worker(worker)
 
+		self.show_status_message("Save done")
+
 	def do_saveas_project(self):
 		sfile, _ = QFileDialog.getSaveFileName(self, filter="Circhart Project File (*.circ)")
 
@@ -1132,6 +1153,10 @@ class CirchartMainWindow(QMainWindow):
 	@Slot(str)
 	def show_warning_message(self, warns):
 		QMessageBox.warning(self, "Warning", warns)
+
+	@Slot(str)
+	def show_status_message(self, msg):
+		self.status_bar.showMessage(msg)
 
 	def show_data_table(self):
 		if self.stack_widget.currentIndex() != 1:

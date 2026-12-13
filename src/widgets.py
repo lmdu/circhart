@@ -566,6 +566,7 @@ class CirchartGraphicsViewWidget(QGraphicsView):
 	def __init__(self, parent):
 		super().__init__(parent)
 
+		self.setAcceptDrops(True)
 		self.setScene(QGraphicsScene(self))
 		self.setTransformationAnchor(QGraphicsView.AnchorUnderMouse)
 		#self.setViewportUpdateMode(QGraphicsView.FullViewportUpdate)
@@ -582,6 +583,23 @@ class CirchartGraphicsViewWidget(QGraphicsView):
 		self.debounce_timer.setSingleShot(True)
 		self.debounce_timer.setInterval(100)
 		self.debounce_timer.timeout.connect(self.do_scale)
+
+	def dragEnterEvent(self, event):
+		if event.mineData().hasUrls():
+			event.acceptProposedAction()
+
+		else:
+			event.ignore()
+
+	def dropEvent(self, event):
+		urls = event.mineData().urls()
+
+		if urls:
+			url = urls[0].toLocalFile()
+
+			if url.endswith('.circ'):
+				self.parent().open_project_file(url)
+				event.acceptProposedAction()
 
 	def mousePressEvent(self, event):
 		self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)

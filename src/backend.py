@@ -509,9 +509,10 @@ class DataBackend:
 			self.query("COMMIT")
 
 	def save(self):
-		if self.changed:
-			self.commit()
-			self.begin()
+		#if self.changed:
+		self.commit()
+		self.reset_changes()
+		self.begin()
 
 	def close(self):
 		self.save()
@@ -522,6 +523,13 @@ class DataBackend:
 	@property
 	def changed(self):
 		return self.conn.changes() > 0
+
+	def reset_changes(self):
+		self.query("DELETE FROM data WHERE 1=0")
+
+	@property
+	def total_changes(self):
+		return self.conn.total_changes()
 
 	def save_to_file(self, sfile):
 		target = apsw.Connection(sfile)
