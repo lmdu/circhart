@@ -390,7 +390,7 @@ class DataBackend:
 
 	def _optimize(self):
 		self.query("PRAGMA synchronous=OFF")
-		self.query("PRAGMA journal_mode=MEMORY")
+		#self.query("PRAGMA journal_mode=MEMORY")
 		self.query("BEGIN")
 
 	def connect(self, file=':memory:'):
@@ -505,11 +505,13 @@ class DataBackend:
 		self.query("BEGIN")
 
 	def commit(self):
-		if not self.autocommit:
-			self.query("COMMIT")
+		self.query("COMMIT")
+
+	def rollback(self):
+		if self.conn.in_transaction:
+			self.query("ROLLBACK")
 
 	def save(self):
-		#if self.changed:
 		self.commit()
 		self.reset_changes()
 		self.begin()

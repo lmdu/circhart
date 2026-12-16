@@ -112,6 +112,9 @@ class CirchartMainWindow(QMainWindow):
 			if ret == QMessageBox.Yes:
 				self.do_save_project()
 
+			elif ret == QMessageBox.No:
+				SqlBase.rollback()
+
 			elif ret == QMessageBox.Cancel:
 				event.ignore()
 				return
