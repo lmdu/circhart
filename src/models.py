@@ -214,7 +214,8 @@ class CirchartBaseTableModel(QAbstractTableModel):
 		if row not in self.cache_data:
 			self.update_cache(row)
 
-		return self.cache_data[row][col]
+		if self.cache_data[row]:
+			return self.cache_data[row][col]
 
 	def get_id(self, index):
 		return self.displays[index.row()]

@@ -1310,10 +1310,10 @@ rules:
           name: end2
           type: number
         -
-          name: position1
+          name: pos1
           type: size
         -
-          name: position2
+          name: pos2
           type: size
         -
           name: size1

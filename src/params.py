@@ -1177,7 +1177,7 @@ class CirchartRuleFieldWidget(CirchartRuleWidget):
 			case 'flow':
 				w = CirchartRuleFlowWidget(self)
 
-			case 'true':
+			case 'true' | 'bool':
 				w = CirchartRuleEmptyWidget(self)
 
 			case _:
