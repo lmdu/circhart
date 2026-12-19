@@ -384,9 +384,9 @@ class DataBackend:
 	def __init__(self):
 		self.connect()
 
-	def __del__(self):
-		if self.conn is not None:
-			self.conn.close()
+	#def __del__(self):
+	#	if self.conn is not None:
+	#		self.conn.close()
 
 	def _optimize(self):
 		self.query("PRAGMA synchronous=OFF")
@@ -516,10 +516,13 @@ class DataBackend:
 		self.reset_changes()
 		self.begin()
 
-	def close(self):
-		self.save()
+	def vacuum(self):
+		self.query("VACUUM")
 
+	def close(self):
 		if self.conn:
+			self.commit()
+			self.vacuum()
 			self.conn.close()
 
 	@property

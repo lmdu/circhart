@@ -119,6 +119,11 @@ class CirchartMainWindow(QMainWindow):
 				event.ignore()
 				return
 
+		self.data_tree.reset_data()
+		self.plot_tree.reset_data()
+		self.data_table.reset_data()
+
+		SqlBase.close()
 		self.write_settings()
 		event.accept()
 

@@ -370,6 +370,9 @@ class CirchartDataTreeWidget(CirchartIOTreeWidget):
 		SqlBase.drop_table(table)
 		self.data_removed.emit(table)
 
+	def reset_data(self):
+		self._model.reset_model()
+
 class CirchartPlotTreeWidget(CirchartIOTreeWidget):
 	show_plot = Signal(str, int)
 	plot_removed = Signal(int)
@@ -428,6 +431,9 @@ class CirchartPlotTreeWidget(CirchartIOTreeWidget):
 		plot_id = self._model.get_id(index)
 		self._model.remove_row(index)
 		self.plot_removed.emit(plot_id)
+
+	def reset_data(self):
+		self._model.reset_model()
 
 class CirchartDataTableWidget(QTableView):
 	warning = Signal(str)
@@ -498,6 +504,10 @@ class CirchartDataTableWidget(QTableView):
 
 			case 'default':
 				self._model.update_default_color()
+
+	def reset_data(self):
+		if self._model is not None:
+			self._model.reset_model()
 
 class CirchartCheckTableWidget(CirchartDataTableWidget):
 	def contextMenuEvent(self, event):
