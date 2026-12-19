@@ -1,11 +1,21 @@
 Changelogs
 ==========
 
-Version 0.9.0 (2026-12-02)
+Version 0.9.0 (2026-12-19)
 --------------------------
 
+- Added support for bubble track
 - Added support for stack data extraction
+- Added support for project file drag and drop
 - Fixed stack data writting error
+- Fixed color transparent display
+- Fixed link parameters in rules
+- Fixed rule equal condition
+- Fixed svg text antialiasing
+- Fixed project file save action
+- Fixed last window density calcuation
+- Fixed line ignore error
+
 
 Version 0.8.0 (2026-11-23)
 --------------------------
