@@ -595,14 +595,14 @@ class CirchartGraphicsViewWidget(QGraphicsView):
 		self.debounce_timer.timeout.connect(self.do_scale)
 
 	def dragEnterEvent(self, event):
-		if event.mineData().hasUrls():
+		if event.mimeData().hasUrls():
 			event.acceptProposedAction()
 
 		else:
 			event.ignore()
 
 	def dropEvent(self, event):
-		urls = event.mineData().urls()
+		urls = event.mimeData().urls()
 
 		if urls:
 			url = urls[0].toLocalFile()

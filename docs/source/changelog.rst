@@ -1,10 +1,13 @@
 Changelogs
 ==========
 
-Version 0.10.0 (2026-12-25)
+Version 0.10.0 (2026-12-24)
 ---------------------------
 
 - Added support for checking generated data point number
+- Fixed project file save error when committing
+- Fixed table sort initial error
+- Fixed drag and drop event parse error
 
 Version 0.9.0 (2026-12-19)
 --------------------------

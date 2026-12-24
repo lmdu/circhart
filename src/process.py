@@ -508,7 +508,7 @@ class CirchartGCContentPrepareProcess(CirchartBaseProcess):
 					j = size
 
 				gc = self._calc_gc(seq, i, j)
-				rows.append((chrid, i+1, j, gc, ''))
+				rows.append((chrid, i, j, gc, ''))
 
 				if j == size:
 					break
@@ -603,7 +603,6 @@ class CirchartDensityPrepareProcess(CirchartBaseProcess):
 
 			for i in range(0, size, step):
 				j = i + wsize
-				i += 1
 
 				if j > size:
 					j = size
@@ -1067,7 +1066,6 @@ class CirchartStackPrepareProcess(CirchartBaseProcess):
 
 			for i in range(0, size, step):
 				j = i + wsize
-				i += 1
 
 				if j > size:
 					j = size

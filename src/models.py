@@ -165,6 +165,8 @@ class CirchartBaseTableModel(QAbstractTableModel):
 
 	def set_table(self, table):
 		self._table = table
+		self.order_by = None
+		self.order_asc = True
 
 	def set_filter(self, **filters):
 		pass
@@ -269,6 +271,8 @@ class CirchartBaseTableModel(QAbstractTableModel):
 		self.displays = []
 		self.selected = []
 		self.total_count = 0
+		self.order_by = None
+		self.order_asc = True
 		self.endResetModel()
 		self.update_count()
 
