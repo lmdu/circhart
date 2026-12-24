@@ -502,10 +502,12 @@ class DataBackend:
 		return self.conn.getautocommit()
 
 	def begin(self):
-		self.query("BEGIN")
+		if not self.conn.in_transaction:
+			self.query("BEGIN")
 
 	def commit(self):
-		self.query("COMMIT")
+		if self.conn.in_transaction:
+			self.query("COMMIT")
 
 	def rollback(self):
 		if self.conn.in_transaction:
@@ -703,6 +705,14 @@ class SqlControl:
 		sql = SqlQuery('color')\
 			.select('name', 'color')
 		return SqlBase.get_dicts(sql)
+
+	@staticmethod
+	def get_karyotype_size(index):
+		table, _ = KaryotypeTable.table(index)
+		sql = SqlQuery(table)\
+			.select('SUM(end)')
+
+		return SqlBase.get_one(sql)
 
 	@staticmethod
 	def update_karyotype_name(index, kid, name):

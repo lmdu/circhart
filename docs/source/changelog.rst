@@ -1,6 +1,11 @@
 Changelogs
 ==========
 
+Version 0.10.0 (2026-12-25)
+---------------------------
+
+- Added support for checking generated data point number
+
 Version 0.9.0 (2026-12-19)
 --------------------------
 

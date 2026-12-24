@@ -466,6 +466,14 @@ class CirchartGCContentPrepareDialog(CirchartBaseDialog):
 		if not ki:
 			return QMessageBox.critical(self, 'Error', "No karyotype selected")
 
+		#valid window size
+		wsize = self.window_size.get_values()
+		csize = SqlControl.get_karyotype_size(ki)
+		count = calc_window_count(csize, wsize['window'], wsize['step'])
+
+		if count > 25000:
+			return QMessageBox.critical(self, 'Error', "The number of generated windows must not exceed 25000")
+
 		self.accept()
 
 	@classmethod
@@ -584,6 +592,14 @@ class CirchartDensityPrepareDialog(CirchartBaseDialog):
 		ki = self.select_karyotype.currentData()
 		if not ki:
 			return QMessageBox.critical(self, 'Error', "No karyotype selected")
+
+		#valid window size
+		wsize = self.window_size.get_values()
+		csize = SqlControl.get_karyotype_size(ki)
+		count = calc_window_count(csize, wsize['window'], wsize['step'])
+
+		if count > 25000:
+			return QMessageBox.critical(self, 'Error', "The number of generated windows must not exceed 25000")
 
 		di = self.select_annotation.currentData()
 		if not di:
@@ -916,6 +932,14 @@ class CirchartStackPrepareDialog(CirchartBaseDialog):
 
 		if not vals.karyotype:
 			return QMessageBox.critical(self, 'Error', "No karyotype selected")
+
+		#valid window size
+		wsize = self.window_size.get_values()
+		csize = SqlControl.get_karyotype_size(vals.karyotype)
+		count = calc_window_count(csize, wsize['window'], wsize['step'])
+
+		if count > 25000:
+			return QMessageBox.critical(self, 'Error', "The number of generated windows must not exceed 25000")
 
 		self.accept()
 

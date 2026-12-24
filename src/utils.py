@@ -3,6 +3,7 @@ import os
 import csv
 import json
 import gzip
+import math
 
 __all__ = [
 	'AttrDict',
@@ -17,6 +18,7 @@ __all__ = [
 	'color_hex_valid',
 	'color_hex_to_rgb',
 	'is_plot_data_table',
+	'calc_window_count',
 ]
 
 class AttrDict(dict):
@@ -198,3 +200,12 @@ def color_hex_to_rgb(hex):
 
 def is_plot_data_table(table):
 	return table.startswith(('plotdata', 'linkdata', 'locidata', 'textdata'))
+
+def calc_window_count(chrlen, wsize, step):
+	if step > 0:
+		return math.ceil(chrlen / step)
+
+	else:
+		return math.ceil(chrlen / wsize)
+
+	
