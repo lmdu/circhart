@@ -25,7 +25,7 @@ script="""
 	my $svg = sprintf(qq{<text x="%.1f" y="%.1f" font-size="%.1fpx" font-family="Arial" font-style="%s" font-weight="%s" style="%s" transform="rotate(%.1f,%.1f,%.1f)" %s>%s</text>},
 """
 
-with open(svg_script, 'w+') as fp:
+with open(svg_script, 'r+') as fp:
 	lines = fp.readlines()
 	fp.seek(0)
 
@@ -51,7 +51,7 @@ script = """
 """
 target = "return $alpha if ! defined $color;"
 
-with open(color_script, 'w+') as fp:
+with open(color_script, 'r+') as fp:
 	lines = fp.readlines()
 	fp.seek(0)
 

@@ -1,6 +1,12 @@
 Changelogs
 ==========
 
+Version 0.10.1 (2026-12-29)
+---------------------------
+
+- Fixed color hex code initial error
+- Fixed circos fix error when packaging
+
 Version 0.10.0 (2026-12-24)
 ---------------------------
 

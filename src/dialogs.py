@@ -1428,6 +1428,9 @@ class CirchartCircosColorSelectDialog(QDialog):
 				self.color_opacity = float(vs[3].strip())
 				chex = color_rgb_to_hex(c)
 
+			elif c.count(',') == 2:
+				chex = color_rgb_to_hex(c)
+
 			opacity_widget = QDoubleSpinBox(self)
 			opacity_widget.setRange(0, 1)
 			opacity_widget.setDecimals(2)

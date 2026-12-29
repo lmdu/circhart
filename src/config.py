@@ -31,8 +31,8 @@ __all__ = [
 ROOT_PATH = Path(__file__).parent
 
 APP_NAME = "Circhart"
-APP_BUILD = "20261225"
-APP_VERSION = "0.10.0"
+APP_BUILD = "20261229"
+APP_VERSION = "0.10.1"
 
 APP_DEBUG = True
 
